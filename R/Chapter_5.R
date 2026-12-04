@@ -30,6 +30,30 @@ binom_variance <- function(n,p)
   return(n*p*(1-p))
 }
 
+#' Tells me if I should approximate (if asked)
+#' @description
+#' Describes how an approximations of the binomial distribution should be done
+#' @param n the number of Bernoulli trials
+#' @param p probability of success for a trial
+#' @return a print statement of text
+#' @export
+#' 
+should_I_approximate <- function(n,p)
+{
+  if(n > 30 && n*p < 5)
+  {
+    print("B(n,p) = P(np)")
+  }
+  else if(n > 30 && n*(1-p) < 5)
+  {
+    print("B(n,q) = P(nq)")
+  }
+  else if(n > 30 && n*p >= 5 && n*(1-p) >= 5)
+  {
+    print("B(n,p) = N(np,sqrt(npq))")
+  }
+}
+
 
 #Geometric
 #Poisson - dpois()
