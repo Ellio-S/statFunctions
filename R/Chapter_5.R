@@ -60,3 +60,19 @@ should_I_approximate <- function(n,p)
 
 
 #Continuous:
+#Uniform
+#Normal
+#qnorm, dnorm pnorm ()
+
+#Standardisation #important maybe
+
+#Approximations of Poisson?
+
+#Chi square
+#dchisq()
+
+#Student T 
+#pt()
+
+#Fisher-Snedecor
+#qf()?
