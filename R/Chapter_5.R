@@ -52,6 +52,10 @@ should_I_approximate <- function(n,p)
   {
     print("B(n,p) = N(np,sqrt(npq))")
   }
+  else
+  {
+    print("No need to approximate.")
+  }
 }
 
 
@@ -65,6 +69,19 @@ should_I_approximate <- function(n,p)
 #qnorm, dnorm pnorm ()
 
 #Standardisation #important maybe
+#' Standardisation of normal distribution
+#' @description
+#' Standardises a normal random variable X into a standard normal variable
+#' @param X a vector of the values of the normal standard variable we wish to standardise
+#' @return Z a normal standard variable
+#' @export
+standardise <- function(X)
+{
+  m <- mean(X)
+  sigma <- std_dev(X)
+  val <- (X-m)/sigma
+  return(val)
+}
 
 #Approximations of Poisson?
 
