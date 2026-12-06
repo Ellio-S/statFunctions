@@ -2,7 +2,7 @@
 % Please edit documentation in R/Chapter_5.R
 \name{binom_variance}
 \alias{binom_variance}
-\title{Variance of the binomial ditribution - sigma^2}
+\title{Variance of the binomial distribution - sigma^2}
 \usage{
 binom_variance(n, p)
 }

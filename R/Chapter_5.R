@@ -18,7 +18,7 @@ binom_mean <- function(n,p)
   return(n*p)
 }
 
-#' Variance of the binomial ditribution - sigma^2
+#' Variance of the binomial distribution - sigma^2
 #' @description
 #' Calculates the value of the variance of the binomial distribution
 #' @param n the number of Bernoulli trials performed
@@ -60,7 +60,7 @@ should_I_approximate <- function(n,p)
 
 
 #Geometric
-#Poisson - dpois()
+#Poisson - dpois(), ppois(3,lamdba) <=> P(x <= 3)
 
 
 #Continuous:
