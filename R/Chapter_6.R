@@ -73,7 +73,7 @@ sp2 <- function(A,B)
   num <- (length(A)-1)*var(A)+(length(B)-1)*var(B)
   deno <- length(A)+length(B)-2
   val <- num/deno
-  retunr(val)
+  return(val)
 }
 
 
