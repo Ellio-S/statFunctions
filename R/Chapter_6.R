@@ -1,21 +1,15 @@
 #Chapter 6
 
-#' utility function - should change the name
+#' unroll_data - vector expansion
 #' @description 
 #' Use when given absolute frequencies and the data seperately to get one data vector
 #' @param X dataset assuming we have unique values
 #' @param n_i absolute frequencies of the data from X
 #' @return datavector
 #' @export
-utility <- function(X,n_i)
+unroll_data <- function(X,n_i)
 {
-  vec <- c()
-  len <- length(X)
-  for(i in 1:len)
-  {
-    e <- X[i]*n_i[i]
-    vec <- append(vec,e)
-  }
+  vec <- rep(X,n_i)
   return(vec)
 }
 
