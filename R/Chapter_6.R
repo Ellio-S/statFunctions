@@ -60,3 +60,21 @@ welsh_approx <- function(A,B)
   return(f)
 }
 
+
+#' Weighted mean of sample variances
+#' @description
+#' finds s_p^2
+#' @param A data vector
+#' @param B data vector
+#' @return numeric value of s_p^2
+#' @export
+sp2 <- function(A,B)
+{
+  num <- (length(A)-1)*var(A)+(length(B)-1)*var(B)
+  deno <- length(A)+length(B)-2
+  val <- num/deno
+  retunr(val)
+}
+
+
+
