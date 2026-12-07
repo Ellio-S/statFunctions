@@ -37,3 +37,26 @@ quasi_var <- function(X,n_i=NULL)
   return(ret)
 }
 
+#' Welsh's approximation
+#' @description
+#' Calculates the Welsh's approximation for two given data vectors
+#' @param A data vector
+#' @param B data vector
+#' @return numeric value of the approximation
+#' @export
+
+welsh_approx <- function(A,B)
+{
+  na <- length(A)
+  nb <- length(B)
+  
+  sa <- var(A)
+  sb <- var(B)
+  
+  d1 <- ((sa/na)^2)/(na+1)
+  d2 <- ((sb/nb)^2)/(nb+1)
+  num <- (sa/na + sb/nb)^2
+  f <- num/(d1+d2)-2
+  return(f)
+}
+
