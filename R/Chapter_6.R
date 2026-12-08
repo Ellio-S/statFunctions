@@ -113,3 +113,32 @@ if(chih2 >= chi2)
   print("We fail to reject the null hypothesis")
 }
 }
+
+#' Test of dependence or independence
+#' @description
+#' Given a contingency matrix and an alfa, we'll know whether two charectaristics are dependent or independent
+#' We consider the null hypothesis as independence of the chars
+#' @param ct contingency table , matrix
+#' @param alfa significance level numeric value in (0,1) default=0.05
+#' @return whether we fail to reject the null hypothesis
+#' @export
+inHdependence <- function(ct,alfa=0.05)
+{
+  k <- nrow(ct)
+  m <- ncol(ct)
+  n <- sum(ct)
+  
+  len <- m*k
+  
+  e_ij <- matrix(0,nrow=k, ncol=m)
+  for(i in 1:k)
+  {
+    for(j in 1:m)
+    {
+      e_ij[i,j] <- (sum(ct[i,])*sum(ct[,j]))/n
+    }
+  }
+  chih2 <- sum(((ct-e_ij)^2)/e_ij)
+  chi2 <- qchisq(1-alfa,df=(k-1)*(m-1))
+  chichichi(chih2,chi2)
+}
