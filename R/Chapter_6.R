@@ -76,5 +76,40 @@ sp2 <- function(A,B)
   return(val)
 }
 
+#' Combine classes
+#' @description
+#' Ensures that all values are greater than or equal to 5 by default or any other set minimum
+#' @param o observed frequencies
+#' @param e expected frequencies
+#' @param min_exp by default set to 5
+#' @return a list with object o and e
+#' @export
+combine_classes <- function(o, e, min_exp = 5) {
+  while (any(e < min_exp) && length(e) > 1) {
+    i <- which(e < min_exp)[1]
+    # Pick left neighbor if at the end, right if at the start, else smaller neighbor
+    j <- if (i == length(e)) i - 1 else if (i == 1) i + 1 else if (e[i - 1] <= e[i + 1]) i - 1 else i + 1
+    o[j] <- o[j] + o[i]
+    e[j] <- e[j] + e[i]
+    o <- o[-i]
+    e <- e[-i]
+  }
+  list(o = o, e = e)
+}
 
-
+#' Non parametric goodness of fit test
+#' @description
+#' Tells whether to reject the null hypothesis
+#' @param chih2 chi hat squared
+#' @param chi2 chi squared
+#' @return output text
+#' @export
+chichichi <- function(chih2,chi2)
+{
+if(chih2 >= chi2)
+{
+  print("We accept the alternative hypothesis")
+}else{
+  print("We fail to reject the null hypothesis")
+}
+}
